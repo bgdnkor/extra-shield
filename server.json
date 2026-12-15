@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bgdnkor/extra-shield",
+  "title": "Extra Shield — Base/EVM Token Safety & x402 Gateway",
+  "description": "Pre-trade Base/EVM token risk verdicts, wallet intel and DEX pool radar, paid in USDC via x402.",
+  "version": "1.0.0",
+  "websiteUrl": "https://extra-shield.gangkor1991.workers.dev",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://extra-shield.gangkor1991.workers.dev/mcp"
+    }
+  ]
+}
