@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "extra-shield": {
+      "type": "streamable-http",
+      "url": "https://extra-shield.gangkor1991.workers.dev/mcp"
+    }
+  }
+}
