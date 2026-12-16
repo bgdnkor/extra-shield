@@ -5,6 +5,8 @@
 
 ![status](https://extra-shield.gangkor1991.workers.dev/badge/token/base/0x532f27101965dd16442E59d40670FaF5eBB142E4.svg)
 
+[![Extra Shield MCP connector](https://glama.ai/mcp/connectors/io.github.bgdnkor/extra-shield/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.bgdnkor/extra-shield)
+
 Pre-trade risk verdicts for tokens, wallets and DEX pools on Base and other EVM chains — built for autonomous trading agents and humans who paste an address and want a decision, not a dashboard.
 Deterministic, source-attributed scoring: **0–100 score**, **A–F grade**, and an `ALLOW` / `CAUTION` / `BLOCK` gate.
 
@@ -36,7 +38,9 @@ plus embeddable live badges: `GET /badge/token/{chain}/{address}.svg` and machin
 }
 ```
 
-Tools exposed: `token_audit`, `batch_audit`, `wallet_intel`, `pool_radar`, `endpoint_audit`.
+Tools exposed: `audit_base_token`, `inspect_wallet`, `base_pool_radar`, `audit_x402_endpoint`, `list_x402_paid_endpoints`.
+
+[![Extra Shield MCP connector](https://glama.ai/mcp/connectors/io.github.bgdnkor/extra-shield/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.bgdnkor/extra-shield)
 
 ## Call it with x402 (any wallet, no KYC)
 
