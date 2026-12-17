@@ -9,6 +9,26 @@
 
 [![Listed on x402scan](https://img.shields.io/badge/x402scan-listed-00d4ff)](https://www.x402scan.com/server/21ec0387-bbdf-4c32-84a9-7aa6c27c5ca7) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.bgdnkor%2Fextra-shield) · [mcpservers.org](https://mcpservers.org/servers/bgdnkor/extra-shield)
 
+## Did the price or recipient change since discovery?
+
+[Preview the HTTP 402 challenge](https://extra-shield.gangkor1991.workers.dev/api/x402/endpoint-audit?via=github&expected_atomic=2000&url=https%3A%2F%2Fextra-shield.gangkor1991.workers.dev%2Fapi%2Fx402%2Ftoken-audit) with an ordinary browser. No wallet is needed for the challenge. The report costs 0.001 USDC on Base.
+
+Use a public URL without secrets. Supply independent catalog values as strings. This example only builds a URL and checks a report. Use your own x402 client with a 1000 atomic USDC spending cap for the audit.
+
+```js
+const audit = new URL("https://extra-shield.gangkor1991.workers.dev/api/x402/endpoint-audit");
+audit.search = new URLSearchParams({
+  via: "github", url: listing.url,
+  expected_atomic: listing.amount, expected_payto: listing.payTo
+});
+const report = await (await paidFetch(audit.href)).json();
+if (report.quote_check?.matches !== true) {
+  throw new Error(JSON.stringify(report.quote_check?.reasons ?? ["missing comparison"]));
+}
+```
+
+Only the first Base offer is compared. A match does not establish trust. Recheck the actual payment request before signing.
+
 Pre-trade risk verdicts for tokens, wallets and DEX pools on Base and other EVM chains — built for autonomous trading agents and humans who paste an address and want a decision, not a dashboard.
 Deterministic, source-attributed scoring: **0–100 score**, **A–F grade**, and an `ALLOW` / `CAUTION` / `BLOCK` gate.
 
