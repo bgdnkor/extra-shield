@@ -60,7 +60,15 @@ plus embeddable live badges: `GET /badge/token/{chain}/{address}.svg` and machin
 }
 ```
 
-Tools exposed: `audit_base_token`, `inspect_wallet`, `base_pool_radar`, `audit_x402_endpoint`, `list_x402_paid_endpoints`.
+Call `prepare_x402_comparison` to build the request without fetching the target or signing anything. Pass these arguments to the MCP tool, replacing the example with your public listing.
+
+```json
+{"url":"https://extra-shield.gangkor1991.workers.dev/api/x402/token-audit","expected_atomic":"2000"}
+```
+
+You can also supply `expected_payto` from the listing. The returned `url` points to the comparison service. Verify its HTTP 402 against your configured service recipient and fee cap (1000 atomic USDC on Base). The example's 2000 is the target price, separate from the comparison fee.
+
+Tools exposed: `audit_base_token`, `inspect_wallet`, `base_pool_radar`, `audit_x402_endpoint`, `prepare_x402_comparison`, `list_x402_paid_endpoints`.
 
 [![Extra Shield MCP connector](https://glama.ai/mcp/connectors/io.github.bgdnkor/extra-shield/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.bgdnkor/extra-shield)
 
